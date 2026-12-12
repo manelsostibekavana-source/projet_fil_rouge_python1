@@ -24,7 +24,6 @@ else:
         print(f"Prénom    : {prenom}")
         print(f"Âge       : {age} ans")
         print(f"Filière   : {filiere}")
-
 # Partie 2 : 
 
 matricule_existant = "ETU001"
