@@ -1,4 +1,4 @@
-# Partie 1 et Partie 2 : 
+# Partie 3 : dictionnaires 
 
 matricule_existant = "ETU001"
 
@@ -18,7 +18,6 @@ while choix != "7":
     choix = input("Votre choix : ").strip()
 
     if choix == "1":
-
         print("\n--- Nouvel étudiant ---")
         matricule = input("Matricule : ").strip().upper()
         nom = input("Nom : ").strip().upper()
@@ -28,20 +27,26 @@ while choix != "7":
 
         if not age_saisi.isdigit():
             print("Erreur : l'âge doit être un nombre entier.")
+        elif int(age_saisi) < 16:
+            print("Erreur : l'âge doit être supérieur ou égal à 16 ans.")
+        elif matricule == matricule_existant:
+            print("Erreur : le matricule", matricule, "existe déjà.")
         else:
-            age = int(age_saisi)  
-            if age < 16:
-                print("Erreur : l'âge doit être supérieur ou égal à 16 ans.")
-            elif matricule == matricule_existant:
-                print("Erreur : le matricule", matricule, "existe déjà.")
-            else:
-                print("Étudiant enregistré avec succès !")
-                print("\n--- Résumé ---")
-                print(f"Matricule : {matricule}")
-                print(f"Nom       : {nom}")
-                print(f"Prénom    : {prenom}")
-                print(f"Âge       : {age} ans")
-                print(f"Filière   : {filiere}")
+            # Partie 3 : création du dictionnaire de l'étudiant
+            etudiant = {
+                "matricule": matricule,
+                "nom": nom,
+                "prenom": prenom,
+                "age": int(age_saisi),
+                "filiere": filiere,
+            }
+            print("Étudiant enregistré avec succès !")
+            print("\n--- Résumé ---")
+            print("Matricule :", etudiant["matricule"])
+            print("Nom       :", etudiant["nom"])
+            print("Prénom    :", etudiant["prenom"])
+            print("Âge       :", etudiant["age"], "ans")
+            print("Filière   :", etudiant["filiere"])
     elif choix in ("2", "3", "4", "5", "6"):
         print("Fonctionnalité à venir.")
     elif choix == "7":
