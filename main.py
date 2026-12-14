@@ -1,4 +1,11 @@
-# Partie 3 : dictionnaires 
+# Partie 4 : tuples (filières)
+
+# Tuple des filières existantes (non modifiable)
+FILIERES = ("GELO", "SRT", "DevWeb")
+
+# Afficher les filières et leur nombre
+print("Filières :", ", ".join(FILIERES))
+print("Nombre de filières :", len(FILIERES))
 
 matricule_existant = "ETU001"
 
@@ -23,7 +30,14 @@ while choix != "7":
         nom = input("Nom : ").strip().upper()
         prenom = input("Prénom : ").strip().capitalize()
         age_saisi = input("Âge : ").strip()
-        filiere = input("Filière : ").strip()
+        print("Filières disponibles :", ", ".join(FILIERES))
+        filiere_saisie = input("Filière : ").strip()
+
+        # Vérifier que la filière appartient au tuple
+        filiere = None
+        for f in FILIERES:
+            if f.lower() == filiere_saisie.lower():
+                filiere = f
 
         if not age_saisi.isdigit():
             print("Erreur : l'âge doit être un nombre entier.")
@@ -31,8 +45,9 @@ while choix != "7":
             print("Erreur : l'âge doit être supérieur ou égal à 16 ans.")
         elif matricule == matricule_existant:
             print("Erreur : le matricule", matricule, "existe déjà.")
+        elif filiere is None:
+            print("Erreur : filière inconnue. Choisir parmi :", ", ".join(FILIERES))
         else:
-            # Partie 3 : création du dictionnaire de l'étudiant
             etudiant = {
                 "matricule": matricule,
                 "nom": nom,
