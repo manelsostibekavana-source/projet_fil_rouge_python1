@@ -1,13 +1,10 @@
-# Partie 4 : tuples (filières)
+# Partie 5 : listes (liste des étudiants)
 
-# Tuple des filières existantes (non modifiable)
 FILIERES = ("GELO", "SRT", "DevWeb")
-
-# Afficher les filières et leur nombre
 print("Filières :", ", ".join(FILIERES))
 print("Nombre de filières :", len(FILIERES))
 
-matricule_existant = "ETU001"
+etudiants = []   # liste de dictionnaires : chaque ajout y est enregistré
 
 choix = ""
 while choix != "7":
@@ -25,44 +22,93 @@ while choix != "7":
     choix = input("Votre choix : ").strip()
 
     if choix == "1":
-        print("\n--- Nouvel étudiant ---")
-        matricule = input("Matricule : ").strip().upper()
-        nom = input("Nom : ").strip().upper()
-        prenom = input("Prénom : ").strip().capitalize()
-        age_saisi = input("Âge : ").strip()
-        print("Filières disponibles :", ", ".join(FILIERES))
-        filiere_saisie = input("Filière : ").strip()
+        # Ajouter un ou plusieurs étudiants dans la liste
+        continuer = "o"
+        while continuer == "o":
+            print("\n--- Nouvel étudiant ---")
+            matricule = input("Matricule : ").strip().upper()
+            nom = input("Nom : ").strip().upper()
+            prenom = input("Prénom : ").strip().capitalize()
+            age_saisi = input("Âge : ").strip()
+            print("Filières disponibles :", ", ".join(FILIERES))
+            filiere_saisie = input("Filière : ").strip()
 
-        # Vérifier que la filière appartient au tuple
-        filiere = None
-        for f in FILIERES:
-            if f.lower() == filiere_saisie.lower():
-                filiere = f
+            filiere = None
+            for f in FILIERES:
+                if f.lower() == filiere_saisie.lower():
+                    filiere = f
 
-        if not age_saisi.isdigit():
-            print("Erreur : l'âge doit être un nombre entier.")
-        elif int(age_saisi) < 16:
-            print("Erreur : l'âge doit être supérieur ou égal à 16 ans.")
-        elif matricule == matricule_existant:
-            print("Erreur : le matricule", matricule, "existe déjà.")
-        elif filiere is None:
-            print("Erreur : filière inconnue. Choisir parmi :", ", ".join(FILIERES))
+            # Le matricule existe-t-il déjà dans la liste ?
+            existe = False
+            for e in etudiants:
+                if e["matricule"] == matricule:
+                    existe = True
+
+            if not age_saisi.isdigit():
+                print("Erreur : l'âge doit être un nombre entier.")
+            elif int(age_saisi) < 16:
+                print("Erreur : l'âge doit être supérieur ou égal à 16 ans.")
+            elif existe:
+                print("Erreur : le matricule", matricule, "existe déjà.")
+            elif filiere is None:
+                print("Erreur : filière inconnue. Choisir parmi :", ", ".join(FILIERES))
+            else:
+                etudiant = {
+                    "matricule": matricule,
+                    "nom": nom,
+                    "prenom": prenom,
+                    "age": int(age_saisi),
+                    "filiere": filiere,
+                }
+                etudiants.append(etudiant)   # ajout dans la liste
+                print("Étudiant enregistré avec succès !")
+                print("\n--- Résumé ---")
+                print("Matricule :", etudiant["matricule"])
+                print("Nom       :", etudiant["nom"])
+                print("Prénom    :", etudiant["prenom"])
+                print("Âge       :", etudiant["age"], "ans")
+                print("Filière   :", etudiant["filiere"])
+            continuer = input("Ajouter un autre étudiant ? (o/n) : ").strip().lower()
+
+    elif choix == "2":
+        # Afficher la liste complète et le nombre total
+        if len(etudiants) == 0:
+            print("Aucun étudiant enregistré.")
         else:
-            etudiant = {
-                "matricule": matricule,
-                "nom": nom,
-                "prenom": prenom,
-                "age": int(age_saisi),
-                "filiere": filiere,
-            }
-            print("Étudiant enregistré avec succès !")
-            print("\n--- Résumé ---")
-            print("Matricule :", etudiant["matricule"])
-            print("Nom       :", etudiant["nom"])
-            print("Prénom    :", etudiant["prenom"])
-            print("Âge       :", etudiant["age"], "ans")
-            print("Filière   :", etudiant["filiere"])
-    elif choix in ("2", "3", "4", "5", "6"):
+            for i in range(len(etudiants)):
+                e = etudiants[i]
+                print(i, "-", e["matricule"], e["nom"], e["prenom"], e["age"], "ans", e["filiere"])
+            print("Nombre total d'étudiants :", len(etudiants))
+
+            # Trier selon un critère choisi
+            tri = input("Trier par (nom/age/matricule) ou Entrée pour ignorer : ").strip().lower()
+            if tri in ("nom", "age", "matricule"):
+                etudiants.sort(key=lambda e: e[tri])
+                print("Liste triée par", tri, ":")
+                for e in etudiants:
+                    print("-", e["matricule"], e["nom"], e["prenom"], e["age"], "ans", e["filiere"])
+
+            # Afficher un étudiant à partir de son indice
+            indice = input("Voir un étudiant par indice (Entrée pour ignorer) : ").strip()
+            if indice.isdigit() and int(indice) < len(etudiants):
+                print(etudiants[int(indice)])
+            elif indice != "":
+                print("Indice invalide.")
+
+    elif choix == "3":
+        # Rechercher un étudiant par matricule
+        matricule = input("Matricule recherché : ").strip().upper()
+        trouve = None
+        for e in etudiants:
+            if e["matricule"] == matricule:
+                trouve = e
+        if trouve is None:
+            print("Aucun étudiant avec ce matricule.")
+        else:
+            print("Étudiant trouvé :", trouve)
+            print("Appartient à la liste :", trouve in etudiants)
+
+    elif choix in ("4", "5", "6"):
         print("Fonctionnalité à venir.")
     elif choix == "7":
         print("Au revoir !")
