@@ -1,4 +1,4 @@
-# Partie 6 : notes et moyennes
+# Partie 7 : bulletin de notes
 
 FILIERES = ("GELO", "SRT", "DevWeb")
 print("Filières :", ", ".join(FILIERES))
@@ -139,7 +139,40 @@ while choix != "7":
             moyenne = sum(notes.values()) / len(notes)
             print("Notes enregistrées. Moyenne :", f"{moyenne:.2f}")
 
-    elif choix in ("5", "6"):
+    elif choix == "5":
+        # Partie 7 : générer le bulletin de notes
+        matricule = input("Matricule : ").strip().upper()
+        trouve = None
+        for e in etudiants:
+            if e["matricule"] == matricule:
+                trouve = e
+        if trouve is None:
+            print("Aucun étudiant avec ce matricule.")
+        else:
+            notes = trouve.get("notes", {})
+            if len(notes) == 0:
+                print("Cet étudiant n'a pas encore de notes.")
+            else:
+                moyenne = sum(notes.values()) / len(notes)
+                print("\n" + "=" * 34)
+                print("        BULLETIN DE NOTES")
+                print("=" * 34)
+                print("Matricule :", trouve["matricule"])
+                print("Nom       :", trouve["nom"])
+                print("Prénom    :", trouve["prenom"])
+                print("\nMatières            Notes")
+                print("-" * 34)
+                for matiere, note in notes.items():
+                    print(f"{matiere:<20}{note:g}")
+                print("-" * 34)
+                print(f"{'Moyenne générale':<20}{moyenne:.2f}")
+                if moyenne >= 10:
+                    print("Décision : ADMIS")
+                else:
+                    print("Décision : AJOURNÉ")
+                print("=" * 34)
+
+    elif choix == "6":
         print("Fonctionnalité à venir.")
     elif choix == "7":
         print("Au revoir !")
