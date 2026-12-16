@@ -1,9 +1,10 @@
-# Partie 5 : listes (liste des étudiants)
+# Partie 6 : notes et moyennes
 
 FILIERES = ("GELO", "SRT", "DevWeb")
 print("Filières :", ", ".join(FILIERES))
 print("Nombre de filières :", len(FILIERES))
 
+MATIERES = ("Python", "Mathématiques", "Anglais")
 etudiants = []   # liste de dictionnaires : chaque ajout y est enregistré
 
 choix = ""
@@ -108,7 +109,37 @@ while choix != "7":
             print("Étudiant trouvé :", trouve)
             print("Appartient à la liste :", trouve in etudiants)
 
-    elif choix in ("4", "5", "6"):
+    elif choix == "4":
+        # Partie 6 : enregistrer les trois notes d'un étudiant
+        matricule = input("Matricule : ").strip().upper()
+        trouve = None
+        for e in etudiants:
+            if e["matricule"] == matricule:
+                trouve = e
+        if trouve is None:
+            print("Aucun étudiant avec ce matricule.")
+        else:
+            notes = {}   # dictionnaire des notes
+            for matiere in MATIERES:
+                valide = False
+                while not valide:
+                    saisie = input("Note en " + matiere + " (0-20) : ").strip().replace(",", ".")
+                    try:
+                        note = float(saisie)          # conversion en nombre
+                    except ValueError:
+                        print("Erreur : saisir un nombre.")
+                        continue
+                    if 0 <= note <= 20:               # note comprise entre 0 et 20
+                        notes[matiere] = note
+                        valide = True
+                    else:
+                        print("Erreur : la note doit être comprise entre 0 et 20.")
+            trouve["notes"] = notes
+            # Calcul de la moyenne
+            moyenne = sum(notes.values()) / len(notes)
+            print("Notes enregistrées. Moyenne :", f"{moyenne:.2f}")
+
+    elif choix in ("5", "6"):
         print("Fonctionnalité à venir.")
     elif choix == "7":
         print("Au revoir !")
