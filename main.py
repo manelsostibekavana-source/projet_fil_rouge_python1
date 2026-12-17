@@ -1,4 +1,4 @@
-# Partie 7 : bulletin de notes
+# Partie 8 : statistiques de la classe
 
 FILIERES = ("GELO", "SRT", "DevWeb")
 print("Filières :", ", ".join(FILIERES))
@@ -173,7 +173,35 @@ while choix != "7":
                 print("=" * 34)
 
     elif choix == "6":
-        print("Fonctionnalité à venir.")
+        # Partie 8 : statistiques de la classe
+        evalues = []     # étudiants qui ont des notes
+        moyennes = []    # leurs moyennes (même ordre)
+        for e in etudiants:
+            if len(e.get("notes", {})) > 0:
+                evalues.append(e)
+                moyennes.append(sum(e["notes"].values()) / len(e["notes"]))
+
+        print("\n" + "=" * 34)
+        print("     STATISTIQUES DE LA CLASSE")
+        print("=" * 34)
+        print("Nombre d'étudiants :", len(etudiants))
+        print("Étudiants évalués  :", len(evalues))
+
+        if len(evalues) > 0:
+            admis = 0
+            for m in moyennes:
+                if m >= 10:
+                    admis += 1
+            print("Étudiants admis    :", admis)
+            print("Étudiants ajournés :", len(evalues) - admis)
+            print(f"Moyenne de la classe : {sum(moyennes) / len(moyennes):.2f}")
+            print(f"Meilleure moyenne    : {max(moyennes):.2f}")
+            print(f"Plus faible moyenne  : {min(moyennes):.2f}")
+            print("Étudiants ayant une moyenne >= 15 :")
+            for i in range(len(evalues)):
+                if moyennes[i] >= 15:
+                    print(f"- {evalues[i]['prenom']} {evalues[i]['nom']} : {moyennes[i]:.2f}")
+        print("=" * 34)
     elif choix == "7":
         print("Au revoir !")
     else:
